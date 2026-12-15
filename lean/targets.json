@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-132010-BD9E-UniformReciprocalSumBoundForPropertyP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "33be6fd81ebf6b999a37d6e47125a3cf2ff92f0ab339b74454d43f7b4da21d24",
+      "source": {
+        "revision": "7c381f6adad713a6d0a74997893110020d5e3b1e",
+        "path": "README.md",
+        "sha256": "11b152f4e3a7534a7f3b7ad75c0e8fa170a1e16b73963a0205450822e3504e7e",
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed pp. 97–98. Property P is defined on p. 97. The stronger conjecture with an absolute constant follows the convergence conjecture in the paragraph beginning “Despite this counter-example” on p. 98.",
+        "prior_credit": "Erdős and Sárközy explicitly asked for an absolute constant in 1970, following their conjecture that the reciprocal series converge."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a real constant $C>0$, independent of $A$, such that for every $A$ satisfying the assumptions, the series $\\sum_{a\\in A}1/a$ converges and $\\displaystyle\\sum_{a\\in A}\\frac1a<C$?",
+          "title": "A uniform bound on reciprocal sums for Property P sequences",
+          "value": "A single bound for all admissible sequences captures the stronger quantitative conjecture. The target requires convergence before imposing the bound on the sum."
+        },
+        "zh": {
+          "statement": "是否存在一个与 $A$ 无关的实常数 $C>0$，使得对每个满足假设的 $A$，级数 $\\sum_{a\\in A}1/a$ 都收敛，且 $\\displaystyle\\sum_{a\\in A}\\frac1a<C$？",
+          "title": "性质 P 序列的倒数和统一上界猜想",
+          "value": "对所有允许的序列使用同一个常数，才能刻画原文更强的定量猜想。命题同时要求收敛与和的上界。"
+        }
+      }
+    }
+  }
 }
