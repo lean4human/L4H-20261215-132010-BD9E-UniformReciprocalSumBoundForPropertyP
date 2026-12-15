@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a real constant $C>0$, independent of $A$, such that for every $A$ satisfying the assumptions",
+      "id": "uniform-constant",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n  ∀ A : Set ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $A$ 是一个无限正整数集合。",
+      "id": "infinite-positive-domain",
+      "lean_fragment": "∀ A : Set ℕ,\n    A.Infinite →\n    (∀ a ∈ A, 0 < a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that for any $a,b,c\\in A$ with $a<b<c$, the integer $a$ does not divide $b+c$.",
+      "id": "property-p",
+      "lean_fragment": "(∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a < b → b < c → ¬ (a ∣ b + c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "级数 $\\sum_{a\\in A}1/a$ 都收敛",
+      "id": "reciprocal-convergence",
+      "lean_fragment": "Summable (fun a : A => (1 : ℝ) / ((a : ℕ) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $\\displaystyle\\sum_{a\\in A}\\frac1a<C$?",
+      "id": "strict-sum-bound",
+      "lean_fragment": "tsum (fun a : A => (1 : ℝ) / ((a : ℕ) : ℝ)) < C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e408ca02bb6ce038a1fd24b8fe5a22aff2e66ee1",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and the Lean proposition express the conjecture using infinite sets of positive integers. The proposition requires each reciprocal series to converge and places the same strict upper bound on every sum.",
+      "credit": "Paul Erdős and András Sárközy proposed the absolute bound in their 1970 paper. Erdős restated the same conjecture in 1992.",
+      "motivation": "Erdős and Sárközy proved that every infinite sequence with Property P has zero density. They then asked whether the divisibility condition also controls the total of the reciprocals by one bound shared by every such sequence.",
+      "statement": "Is there a real constant $C>0$, independent of $A$, such that for every $A$ satisfying the assumptions, the series $\\sum_{a\\in A}1/a$ converges and $\\displaystyle\\sum_{a\\in A}\\frac1a<C$?",
+      "title": "A uniform bound on reciprocal sums for Property P sequences"
+    },
+    "zh": {
+      "contribution": "双语题面和 Lean 命题用无限正整数集合表述原猜想，同时要求每个倒数级数收敛，以及所有倒数和都严格小于同一个上界。",
+      "credit": "Paul Erdős 和 András Sárközy 在 1970 年的论文中提出绝对常数上界猜想。Erdős 在 1992 年重述了这一猜想。",
+      "motivation": "Erdős 和 Sárközy 证明了无限性质 P 序列的自然密度为零，随后追问这个整除条件能否进一步把所有这类序列的倒数和限制在同一个常数以下。",
+      "statement": "是否存在一个与 $A$ 无关的实常数 $C>0$，使得对每个满足假设的 $A$，级数 $\\sum_{a\\in A}1/a$ 都收敛，且 $\\displaystyle\\sum_{a\\in A}\\frac1a<C$？",
+      "title": "性质 P 序列的倒数和统一上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-132010-BD9E-UniformReciprocalSumBoundForPropertyP",
+  "review_scope": {
+    "boundary_cases": "零和有限 A 不能触发结论，三元组必须有三个不同成员。若原文 integers 扩读为非零整数，负项仅有有限个且其倒数和非正，删去它们保持收敛性、性质 P 和更强的正尾上界。保留 Summable 消除不可求和时 tsum 的零默认值。对存在性问题，统一的非严格上界可加大为严格上界。",
+    "correspondence": {
+      "conclusion": "存在一个正实常数，在任取合法集合之前选定。对每个这样的集合，倒数级数可求和，且总和严格小于该常数。",
+      "correspondence": "严格递增序列与其无限正整数值域按递增枚举一一对应。子类型上的非负有限子和与递增初段和有同样的收敛性及极限。1970 年第 98 页的收敛与严格绝对常数界在 Lean 中形成同一全称量词下的合取。",
+      "definitions": "把严格递增正整数序列换为其值域。性质 P 是小项不整除两个不同较大项之和。Lean 的 Set ℕ 和成员子类型给出同样的无重复对象，倒数在 ℝ 中计算。",
+      "hypotheses": "A.Infinite、成员严格正及任意 a<b<c 时 a∤b+c 三个前件与来源范围一致。两个加数互换不变。Elsholtz 与 Planitzer 第 1 页亦明确写出正整数和 i<j<k。",
+      "reviewer": "site-review-YDQon8pSxuAy2wOTmht4DWakEeVA136rwdCw39KUFcg",
+      "scope": "单独核对 1970 年的统一倒数和猜想。逐集合收敛是该结论的一个必要部分。近年的稠密构造及计数函数结果用于辨明适用范围，原刊的猜想出处和归功保持独立。",
+      "source_statement": "1970 年印刷第 97 页定义性质 P，脚注说明常数为正的绝对常数。第 98 页以 Despite this counter-example 开头的一段先提出收敛，紧接着用 and in fact 写出倒数和严格小于绝对常数。1992 年第 42 页原样重述这一数学要求。"
+    },
+    "dependencies": "原刊第 97–98 页确定本题全部数学条件。1992 年第 42 页核实重述，Elsholtz 与 Planitzer 第 1–2 页核实正整数解释和构造范围。冻结 Lean 直接引用 Mathlib 的自然数整除、集合子类型、无限性及实数的 Summable 和 tsum。审核依据为原文和静态语义。",
+    "domains": "A 是无限正整数集合，整除在 ℕ 中解释，倒数、级数和及常数在 ℝ 中解释。下标是 A 的成员。由良序从集合恢复原文的增序序列。",
+    "nonvacuity": "第 98 页的模四余三素数平方例为无限正集合。不同素数的平方满足性质 P，因为模最小项对应的素数时，另外两个平方和若为零就会使负一成为平方。这一集合的倒数和由正整数的平方倒数和控制。",
+    "preparer": "site-publication-e408ca02bb6ce038a1fd24b8fe5a22aff2e66ee1",
+    "reviewer": "site-review-YDQon8pSxuAy2wOTmht4DWakEeVA136rwdCw39KUFcg",
+    "source_sha256": "aab49cf8bdbb631c2346b3d3584d0fd7b45c41042f962db7d5ddb2481ae3f785",
+    "target_digest": "33be6fd81ebf6b999a37d6e47125a3cf2ff92f0ab339b74454d43f7b4da21d24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Sárközy"
+    ],
+    "locator": "Printed pp. 97–98. Property P is defined on p. 97. The stronger conjecture with an absolute constant follows the convergence conjecture in the paragraph beginning “Despite this counter-example” on p. 98.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Sárközy explicitly asked for an absolute constant in 1970, following their conjecture that the reciprocal series converge.",
+    "revision": "e408ca02bb6ce038a1fd24b8fe5a22aff2e66ee1",
+    "sha256": "aab49cf8bdbb631c2346b3d3584d0fd7b45c41042f962db7d5ddb2481ae3f785"
+  },
+  "source_digest": "aab49cf8bdbb631c2346b3d3584d0fd7b45c41042f962db7d5ddb2481ae3f785",
+  "sources": {
+    "README.md": {
+      "sha256": "aab49cf8bdbb631c2346b3d3584d0fd7b45c41042f962db7d5ddb2481ae3f785"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ C : ℝ, 0 < C ∧\n  ∀ A : Set ℕ,\n    A.Infinite →\n    (∀ a ∈ A, 0 < a) →\n    (∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a < b → b < c → ¬ (a ∣ b + c)) →\n    Summable (fun a : A => (1 : ℝ) / ((a : ℕ) : ℝ)) ∧\n    tsum (fun a : A => (1 : ℝ) / ((a : ℕ) : ℝ)) < C\n)\n",
+    "state": "preparing",
+    "target_digest": "33be6fd81ebf6b999a37d6e47125a3cf2ff92f0ab339b74454d43f7b4da21d24"
+  },
+  "target_id": "proposition"
+}
