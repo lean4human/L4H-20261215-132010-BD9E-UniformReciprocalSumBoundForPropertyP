@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "如果一批各自有限的和无统一有限上界，逐集合收敛仍可成立而本量词式失败。如果所有和均至多为 B，则选大于 B 和零的 C 可满足严格式。",
+      "clause": "uniform-constant",
+      "conclusion": "由同一个 C 同时约束所有可取 A 的实数倒数和，每个和严格小于 C。",
+      "definitions": "绝对常数在此是一个与 A 及其枚举无关的有限正实数。第 97 页脚注规定 c 一类符号表示正的绝对常数。",
+      "dependencies": "依赖原刊第 97 页对常数的约定、第 98 页对绝对常数的明说及实数的通常序。无需后续文献中的计数定理。",
+      "hypotheses": "C 的正性和对所有 A 的蕴含并列。蕴含的前件依次为无限性、成员正性、性质 P。A 无需满足任何计数函数界。",
+      "nonvacuity": "第 98 页给出无穷多个模四余三素数的平方作为性质 P 集合，因此全称量词至少覆盖一个正项级数，并且任何合格的 C 都大于该级数的和。",
+      "quantifiers": "先在实数中取一个 C，随后量化所有自然数集合 A。于是每个满足三项假设的 A 都使用同一个 C。逐集合收敛只给出各集合的有限和，因而每个 A 各自可取一个上界。",
+      "scope_and_credit": "第 98 页的 and in fact 从收敛加强到绝对常数，归于 Erdős 和 Sárközy。Erdős 在 1992 年第 42 页再次陈述此量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和任何有限集均不触发结论。含零的集合不触发结论，避免把零的实数倒数沿用 Lean 的全定义除法。有限个负项的扩读由正尾归约覆盖。",
+      "clause": "infinite-positive-domain",
+      "conclusion": "冻结命题在定义好的正整数域内复现原猜想。若将原刊 integers 扩读为任意非零整数，严格递增使负项至多有限个，删去这些负项保持无限性和性质 P，收敛不变且倒数和只能增大。因而两种读法给出同一个统一上界断言。",
+      "definitions": "ℕ 是自然数域，Set ℕ 中的元素没有重复，A.Infinite 表达无限性。成员的正性保证作为实数分母时严格大于零。",
+      "dependencies": "使用正整数的良序、有限个负项对级数收敛的影响及原刊第 97–98 页的序列语境。后来的正整数定义提供独立佐证。",
+      "hypotheses": "原刊第 97 页以 a₁<a₂<… 开始，第 98 页讨论无限集合。1970 年开头使用 integers，Elsholtz 与 Planitzer 第 1 页明确以严格递增的正整数陈述同一性质。原刊中的倒数排除零。",
+      "nonvacuity": "模四余三的素数有无穷多个。若仅有有限多个，四倍它们的乘积减一必有一个未列出的模四余三素因子。取这些素数的平方即有第 98 页所述的无限正整数例。",
+      "quantifiers": "A 遍历所有 Set ℕ，随后只对无限的 A 且对每个成员 a 有 0<a 时要求结论。每个严格递增的无限正整数序列给出这样一个集合，每个这样的集合按从小到大得到唯一的序列。",
+      "scope_and_credit": "冻结的中英文同时保留无限性、成员正性和严格递增所给出的无重复值域。原题归于 Erdős 和 Sárközy。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b=c、a=b、a=c 和除数处在两个加数之间的情形不属于被检验的有序三元组。对互换了顺序的两个不同加数，重新排序即可检验。",
+      "clause": "property-p",
+      "conclusion": "冻结的否定整除条件当且仅当原刊第 97 页所说的 no term aᵢ divides the sum of two larger terms。Elsholtz 与 Planitzer 第 1 页以 i<j<k 明确写出相同条件。",
+      "definitions": "性质 P 的整除关系在自然数中求值，a∣b+c 意为 b+c 是 a 的自然数倍。在各数都为正数的域中，与通常的整数整除等价。加法交换使两个较大成员的顺序不影响整除。",
+      "dependencies": "使用自然数和整数在正数域上的整除一致性、加法交换律，以及原刊第 97 页定义。例子的验证只用模四余三素数的基本性质。",
+      "hypotheses": "三个数均须属于 A，a 严格小于两个加数，两个加数必须不同。这个域允许成员之间出现公因子，也允许成员之间有整除关系。",
+      "nonvacuity": "对于原刊第 98 页的例子，若 p、q、r 是三个不同的模四余三素数，则 p∣q²+r² 会使负一成为模 p 的平方，与 p≡3 模 4 矛盾。所以 p² 更不可能整除 q²+r²。",
+      "quantifiers": "对 A 中任意三个成员 a、b、c，只要 a<b<c，就要求 a 不整除 b+c。对任意两个彼此不同且都大于 a 的成员，把它们按大小排序后得到相同条件。",
+      "scope_and_credit": "性质 P 取自 1970 年第 97 页。第 97 页先讨论过除数可以位于任意位置的条件，第 98 页还讨论了另一性质 P′。该条的 a<b<c 对应 P 本身。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "收敛必须显式保留。实数族不可求和时 Lean 的 tsum 默认取零，因此仅比较 tsum 与正 C 会让发散族在比较中通过。",
+      "clause": "reciprocal-convergence",
+      "conclusion": "该合取项精确表达第 98 页的 is convergent。对于整个目标，任一发散的合法 A 都会否证它。",
+      "definitions": "下标类型 a : A 枚举属于 A 的自然数，每个成员出现一次。先从子类型取出自然数，再转换为实数，计算实数一除以该成员。Summable 表示该实数族的有限子和收敛。",
+      "dependencies": "依赖 Mathlib 的实数、集合子类型、Summable 和有限子和定义，并使用正项级数的单调有界收敛准则。无需借用 E12(iii) 为定理。",
+      "hypotheses": "每项分母是正整数，项均为正。递增枚举的初段在有限子集的包含序中共尾。由非负性，对递增初段和的收敛与对全体有限子和的收敛等价。",
+      "nonvacuity": "第 98 页的素数平方集合是合法实例，其倒数和由全部正整数的平方倒数和控制，确实收敛且严格为正。",
+      "quantifiers": "固定任意一个满足无限性、正性和性质 P 的 A，对 A 的全部成员取倒数级数。Summable 对这个固定 A 表达存在一个实数和。",
+      "scope_and_credit": "第 98 页先提出逐集合收敛，固定 Formal Conjectures 的 E12(iii) 也只陈述逐集合收敛。本目标保留这一条件，并附加原作者紧接着提出的统一上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若某个 A 的总和恰等于一个给定的 C，则该 C 对该 A 不合格。若共同上界仅以非严格形式给出，加大常数即可恢复存在量词下的严格关系。没有要求最佳常数或达界，也没有对不能放入合法无限 A 的有限集合量化。",
+      "clause": "strict-sum-bound",
+      "conclusion": "Lean 的 < C 保留原刊第 98 页印出的严格关系。若对合法 A 的所有有限子和有一个有限统一上界 B，单调收敛给出各实数总和至多为 B，取 C>max(B,0) 即得原猜想。反过来，总和受 C 严格约束立即给出有限子和受同一个 C 约束。",
+      "definitions": "tsum 取同一个已由前项证明可求和的实数族的总和。对任一合法 A，它等于递增枚举的一除以成员的通常级数的和。",
+      "dependencies": "依赖 Mathlib 的实数 tsum 和严格序、正项级数的有限子和刻画，以及第 98 页原式。单个稠密构造的计数下界无法提供此处全族的支配。",
+      "hypotheses": "同一套 A 的无限性、正性和性质 P 前件同时支配 Summable 与严格不等式。项非负让任意有限子和至多为总和。",
+      "nonvacuity": "素数平方例包含 9，且还有其他正项，所以任何统一上界 C 都必须严格大于这个例子的和，而该和大于九分之一。",
+      "quantifiers": "给定先选定的 C，对每一个满足三项假设的 A，其实数总和须严格小于 C。整个断言的否定允许出现一个发散的合法 A，或者在所有合法集合都收敛的情况下其和没有有限统一上界。",
+      "scope_and_credit": "该严格上界由 Erdős 和 Sárközy 于 1970 年提出。1992 年重述保持严格关系。Elsholtz 与 Planitzer 的构造性计数下界和 2026 年 E12(ii) 的计数否证各有自己的结论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80f95ff0b95bba5159b472f654aed0423a67e66c8d4e0133571dc6d4eb97c99b",
+  "repository": "lean4human/L4H-20261215-132010-BD9E-UniformReciprocalSumBoundForPropertyP",
+  "reviewer_operation": "site-review-YDQon8pSxuAy2wOTmht4DWakEeVA136rwdCw39KUFcg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 97 页先指定严格递增的序列，随即定义性质 P，并在脚注规定 c 等符号是正的绝对常数。第 98 页关于无限集合的定理之后，Despite this counter-example 一段写道 “Probably, if A satisfies P then ∑ 1/aᵢ is convergent and in fact ∑ 1/aᵢ < c where c is an absolute constant.” 冻结双语题面及 Lean 同时保留这两个结论，且把正实数 C 的存在量词放在所有合法 A 之前。正整数的增序枚举和它的值域给出等价的性质 P 与倒数级数。有限非正前缀中，零无数学倒数，有限个负项则可以删去并使和增大。因而也覆盖原文开头的非零整数扩读。原文的自然密度零定理、例子及紧随其后的幂次节省问题具有不同的结论。原题只要求存在统一常数，命题的真或假均能回答这一问。1992 年第 42 页重述同一猜想。 [1970 年原刊](https://users.renyi.hu/~p_erdos/1970-13.pdf#page=2) · [1992 年原刊](https://hrj.episciences.org/125/pdf#page=9)",
+  "source_digest": "aab49cf8bdbb631c2346b3d3584d0fd7b45c41042f962db7d5ddb2481ae3f785",
+  "target_id": "proposition"
+}
